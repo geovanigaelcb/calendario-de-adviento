@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Calendario de adviento</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="nieve" aria-hidden="true"></div>
+
+  <header>
+    <h1 id="titulo">Calendario de adviento</h1>
+    <p id="subtitulo"></p>
+    <p id="progreso"></p>
+  </header>
+
+  <main id="calendario"></main>
+  <p id="aviso" role="status"></p>
+
+  <dialog id="ventana" aria-labelledby="ventana-titulo">
+    <button id="cerrar" type="button" aria-label="Cerrar">×</button>
+    <h2 id="ventana-titulo"></h2>
+    <div id="ventana-contenido"></div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
