@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Calendario de adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;700&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <div id="nieve" aria-hidden="true"></div>
+  <div class="luna" aria-hidden="true"></div>
 
   <header>
     <h1 id="titulo">Calendario de adviento</h1>
@@ -16,13 +20,27 @@
     <p id="progreso"></p>
   </header>
 
-  <main id="calendario"></main>
+  <div class="casa">
+    <div class="techo" aria-hidden="true">
+      <span class="chimenea"></span>
+      <span class="tejado"></span>
+      <span class="ojo">♥</span>
+    </div>
+    <main id="calendario"></main>
+  </div>
+  <div class="suelo" aria-hidden="true">
+    <span class="pino izq"></span>
+    <span class="pino der"></span>
+  </div>
   <p id="aviso" role="status"></p>
 
   <dialog id="ventana" aria-labelledby="ventana-titulo">
+    <span class="sello" aria-hidden="true">♥</span>
     <button id="cerrar" type="button" aria-label="Cerrar">×</button>
-    <h2 id="ventana-titulo"></h2>
-    <div id="ventana-contenido"></div>
+    <div class="papel">
+      <h2 id="ventana-titulo"></h2>
+      <div id="ventana-contenido"></div>
+    </div>
   </dialog>
 
   <script src="js/config.js"></script>

@@ -70,6 +70,8 @@ function crearBloque(n, bloque) {
 const ventana = document.getElementById("ventana");
 const aviso = document.getElementById("aviso");
 
+let espera;
+
 function abrir(n, puerta) {
   if (!disponible(n)) {
     aviso.textContent = "Todavía no 🤫 Esta puerta se abre el " + n + " de diciembre.";
@@ -83,12 +85,16 @@ function abrir(n, puerta) {
   document.getElementById("ventana-titulo").textContent = datos.titulo || "Día " + n;
   const contenido = document.getElementById("ventana-contenido");
   contenido.replaceChildren(...datos.contenido.map((b) => crearBloque(n, b)));
-  ventana.showModal();
-  ventana.scrollTop = 0;
-
-  // El clic en la puerta permite reproducir; si el navegador lo bloquea quedan los controles.
+  // Se reproduce dentro del mismo clic; si el navegador lo bloquea quedan los controles.
   const medio = contenido.querySelector("video, audio");
   if (medio) medio.play().catch(() => {});
+
+  // Primero se abren las persianas y luego aparece la carta.
+  clearTimeout(espera);
+  espera = setTimeout(() => {
+    ventana.showModal();
+    contenido.parentElement.scrollTop = 0;
+  }, puerta.classList.contains("abierta") ? 0 : 650);
 
   abiertos.add(n);
   guardarAbiertos();
@@ -119,7 +125,7 @@ function pintar() {
     if (abiertos.has(n)) puerta.classList.add("abierta");
     if (!disponible(n)) puerta.classList.add("cerrada");
     puerta.setAttribute("aria-label", "Día " + n + (disponible(n) ? "" : ", todavía cerrado"));
-    puerta.append(crear("span", "numero", n));
+    puerta.append(crear("span", "postigo izq"), crear("span", "postigo der"), crear("span", "numero", n));
     puerta.addEventListener("click", () => abrir(n, puerta));
     calendario.append(puerta);
   }
